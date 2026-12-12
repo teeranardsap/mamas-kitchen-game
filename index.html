@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mama's Kitchen - เกมทำอาหารครัวคุณแม่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Kanit:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- แถบด้านบน -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">👩‍🍳</span>
+        <span class="brand-title">Mama's Kitchen</span>
+      </div>
+      <div class="top-actions">
+        <div class="coin-pill" title="รายได้รวมของร้าน">💰 <span id="shop-coins-home">0</span></div>
+        <button id="btn-sound" class="icon-btn" title="เปิด/ปิดเสียง">🔊</button>
+        <button id="btn-howto" class="pill-btn">วิธีเล่น</button>
+      </div>
+    </header>
+
+    <!-- หน้าแรก -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="mama-badge">👩‍🍳</div>
+        <h1 class="game-title">ครัวคุณแม่!</h1>
+        <p class="game-subtitle">เปิดร้านรับออเดอร์ลูกค้า เลือกวัตถุดิบจากตู้เย็น ทำอาหาร และจัดจานตามสไตล์คุณ</p>
+        <div class="feature-tags">
+          <span>🧊 หยิบวัตถุดิบตามสูตร</span>
+          <span>🔪 หั่นคอมโบ</span>
+          <span>🥣 ตีผสมเปลี่ยนสี</span>
+          <span>🍳 พลิกกระทะ/คุมไฟ</span>
+          <span>🎨 ลากจัดจานอิสระ</span>
+          <span>🛎️ รับออเดอร์ลูกค้า</span>
+        </div>
+        <div class="home-mode-actions">
+          <button id="btn-mode-customer" class="primary-btn bounce-hover">🛎️ เปิดร้านรับออเดอร์ลูกค้า</button>
+          <button id="btn-mode-free" class="secondary-btn">🍳 โหมดฝึกทำอาหารอิสระ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้าลูกค้าสั่งอาหาร -->
+    <section id="screen-customer" class="screen">
+      <div class="customer-card">
+        <div class="customer-header">
+          <div id="cust-avatar" class="cust-avatar">🐻</div>
+          <div class="cust-info">
+            <span class="cust-badge">ลูกค้ามาใหม่!</span>
+            <h2 id="cust-name">น้องหมีปุยฝ้าย</h2>
+            <p id="cust-quote" class="cust-quote">"สวัสดีครับ! วันนี้หิวมากเลย ขอสั่งตามนี้นะครับ"</p>
+          </div>
+        </div>
+
+        <div class="order-ticket">
+          <div class="ticket-title">🧾 ใบรายการสั่งอาหาร</div>
+          <div id="cust-order-list" class="ticket-items"></div>
+          <div id="cust-total-plates" class="ticket-footer">รวมทั้งหมด: 2 จาน</div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-accept-order" class="primary-btn">👨‍🍳 รับออเดอร์ ลุยเข้าครัว!</button>
+          <button id="btn-cust-back" class="secondary-btn">← กลับหน้าแรก</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้าเลือกเมนู (โหมดอิสระ) -->
+    <section id="screen-select" class="screen">
+      <div class="section-header">
+        <h2>เลือกเมนูที่จะฝึกทำวันนี้</h2>
+        <p>ทำครบทั้ง 5 ขั้นตอนให้ทันเวลา เพื่อรับเหรียญทองจากคุณแม่!</p>
+      </div>
+      <div id="recipe-list" class="recipe-grid"></div>
+      <button id="btn-home-back" class="secondary-btn">← กลับหน้าแรก</button>
+    </section>
+
+    <!-- หน้าเล่นเกม -->
+    <section id="screen-play" class="screen">
+      <!-- แถบติดตามออเดอร์ (แสดงเฉพาะโหมดลูกค้า) -->
+      <div id="order-tracker" class="order-tracker hidden">
+        <div class="tracker-left">
+          <span id="tracker-cust-emoji" class="tracker-emoji">🐻</span>
+          <div>
+            <div id="tracker-cust-name" class="tracker-name">น้องหมีปุยฝ้าย</div>
+            <div id="tracker-progress-text" class="tracker-sub">กำลังทำจานที่ 1/2</div>
+          </div>
+        </div>
+        <div id="tracker-pills" class="tracker-pills"></div>
+      </div>
+
+      <div class="play-hud">
+        <button id="btn-back-select" class="small-btn">← ออก</button>
+        <div class="hud-center">
+          <div id="hud-dish-name" class="hud-dish">ข้าวผัดกุ้ง</div>
+          <div id="hud-step-badge" class="hud-step">ขั้นตอน 1/5</div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-pill timer">⏱ <span id="hud-timer">15</span>s</div>
+          <div class="stat-pill score">⭐ <span id="hud-score">0</span></div>
+        </div>
+      </div>
+
+      <!-- คุณแม่คอยเชียร์ -->
+      <div class="mama-bar">
+        <div id="mama-avatar" class="mama-face">👩‍🍳</div>
+        <div class="speech-bubble">
+          <div id="mama-speech" class="mama-text">ตั้งใจทำนะลูก แม่เป็นกำลังใจให้!</div>
+          <div id="step-instruction" class="step-desc">ดูใบสูตรแล้วหยิบวัตถุดิบจากตู้เย็นให้ครบ!</div>
+        </div>
+      </div>
+
+      <!-- พื้นที่เล่นมินิเกม -->
+      <div class="stage-wrapper">
+        <div id="game-stage" class="game-stage"></div>
+
+        <!-- Overlay จบแต่ละขั้นตอน -->
+        <div id="step-overlay" class="step-overlay hidden">
+          <div id="overlay-badge" class="overlay-badge">PERFECT!</div>
+          <div id="overlay-sub" class="overlay-sub">+300 คะแนน</div>
+        </div>
+
+        <!-- Overlay เสิร์ฟเสร็จ 1 จาน -->
+        <div id="plate-done-overlay" class="step-overlay hidden">
+          <div class="plate-done-icon">🍽️✨</div>
+          <div id="plate-done-title" class="overlay-badge" style="font-size:2rem;">เสิร์ฟจานที่ 1 สำเร็จ!</div>
+          <div id="plate-done-sub" class="overlay-sub">ข้าวผัดกุ้งคุณแม่ พร้อมเสิร์ฟ!</div>
+          <div id="plate-done-cust-msg" class="plate-done-msg">"น่ากินสุดๆ เลยครับ! รอจานต่อไปอยู่นะ!"</div>
+          <button id="btn-next-plate" class="primary-btn" style="margin-top:8px;">ทำจานถัดไปเลย! →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้าสรุปผล -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div id="result-medal" class="result-medal">🥇</div>
+        <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+        <div id="result-dish-emoji" class="result-dish-emoji">🍛</div>
+        <h2 id="result-dish-name">ข้าวผัดกุ้งคุณแม่</h2>
+        <div class="score-box">
+          คะแนนรวม: <strong id="result-score">0</strong>
+        </div>
+        <div id="result-tip-box" class="tip-box hidden">💰 รายได้ + ทิป: +250 เหรียญ!</div>
+        <p id="result-mama-comment" class="result-comment">เก่งมากลูก แม่ภูมิใจที่สุด!</p>
+        <div id="result-step-breakdown" class="breakdown-list"></div>
+        <div class="result-actions">
+          <button id="btn-play-again" class="primary-btn">ทำเมนูนี้อีกครั้ง</button>
+          <button id="btn-choose-other" class="secondary-btn">เลือกเมนูอื่น</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าต่างวิธีเล่น -->
+  <div id="modal-howto" class="modal hidden">
+    <div class="modal-box">
+      <h3>📖 วิธีเล่นครัวคุณแม่</h3>
+      <ul class="howto-list">
+        <li><strong>🛎️ โหมดลูกค้า:</strong> ดูใบสั่งอาหารว่าลูกค้าต้องการเมนูอะไร กี่จาน แล้วทำให้ครบเพื่อรับเงินและทิป!</li>
+        <li><strong>🧊 1. ตู้เย็นวัตถุดิบ:</strong> อ่านใบสูตรด้านบน/ซ้าย แล้วกดหยิบของในตู้เย็นให้ตรงชนิดและครบจำนวน (ระวังของหลอก!)</li>
+        <li><strong>🔪 2. หั่นวัตถุดิบ:</strong> กดคลิก/แตะรัวๆ ที่เขียงเพื่อสะสม <em>COMBO!</em></li>
+        <li><strong>🥣 3. ตี/คนส่วนผสม:</strong> วนเมาส์หรือนิ้วในชามจนสีส่วนผสมเข้ากันครบ 100%</li>
+        <li><strong>🍳/🔥 4. ปรุงอาหาร:</strong> กด <em>"พลิกกระทะ!"</em> ให้ตรงวงแหวนสีทอง หรือกด <em>"เร่งไฟ!"</em> เลี้ยงเข็มให้อยู่ในโซนสีเขียว</li>
+        <li><strong>🎨 5. จัดจานอิสระ:</strong> <strong>ลาก</strong> วัตถุดิบจากถาดไปวางบนจานตรงไหนก็ได้ตามใจชอบ (ย้ายตำแหน่งบนจานได้ด้วย!) แล้วกดปุ่มเสิร์ฟ!</li>
+      </ul>
+      <button id="btn-close-howto" class="primary-btn">เข้าใจแล้ว ลุยเลย!</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
